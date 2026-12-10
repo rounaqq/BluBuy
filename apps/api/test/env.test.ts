@@ -16,6 +16,12 @@ describe("NODE_ENV", () => {
   it("enables dev tools only in development", () => {
     expect(devToolsEnabled()).toBe(false); // vitest runs as NODE_ENV=test
   });
+  it("requires smtp in production unless DEMO_MODE is true", () => {
+    expect(() => parseEnv({ ...base, NODE_ENV: "production", EMAIL_PROVIDER: "console" })).toThrow(/Use smtp in production/);
+    const demo = parseEnv({ ...base, NODE_ENV: "production", EMAIL_PROVIDER: "console", DEMO_MODE: "true" });
+    expect(demo.EMAIL_PROVIDER).toBe("console");
+    expect(demo.DEMO_MODE).toBe(true);
+  });
 });
 
 describe("TRUST_PROXY", () => {

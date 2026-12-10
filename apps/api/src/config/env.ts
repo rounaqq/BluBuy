@@ -88,6 +88,8 @@ const schema = z.object({
   EMAIL_FROM: z.string().optional(),
   /** Vercel only: the secret Vercel Cron sends as "Authorization: Bearer <CRON_SECRET>" to /v1/cron/tick. Unset, that endpoint stays closed. */
   CRON_SECRET: z.string().min(16, "CRON_SECRET must be at least 16 characters").optional(),
+  /** Explicit opt-in for hosted demo deployments: allows console email in production while keeping dev endpoints and devCode disabled. */
+  DEMO_MODE: z.enum(["true", "false", ""]).optional().transform((v) => v === "true"),
 }).superRefine((v, ctx) => {
   if (v.PAYMENTS_PROVIDER === "razorpay") {
     for (const key of ["RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"] as const) {
@@ -98,7 +100,7 @@ const schema = z.object({
     for (const key of ["SMTP_HOST", "EMAIL_FROM"] as const) {
       if (!v[key]) ctx.addIssue({ code: "custom", path: [key], message: "Required when EMAIL_PROVIDER is smtp" });
     }
-  } else if (v.NODE_ENV === "production") {
+  } else if (v.NODE_ENV === "production" && !v.DEMO_MODE) {
     // the console provider would write password reset codes to the log
     ctx.addIssue({ code: "custom", path: ["EMAIL_PROVIDER"], message: "Use smtp in production" });
   }
