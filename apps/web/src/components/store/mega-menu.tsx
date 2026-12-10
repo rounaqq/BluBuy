@@ -74,8 +74,8 @@ export function MegaMenu({ categories, dealLabel }: { categories: NavCategory[];
             setOpen((o) => !o);
           }}
           className={cn(
-            "flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] font-semibold transition-colors",
-            open ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-800 hover:bg-ink-200",
+            "flex h-8 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold transition-colors",
+            open ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-800 hover:bg-brand-100",
           )}
         >
           <LayoutGrid size={15} strokeWidth={2} aria-hidden="true" />
@@ -93,9 +93,9 @@ export function MegaMenu({ categories, dealLabel }: { categories: NavCategory[];
                   onMouseEnter={() => intent(c.slug)}
                   onFocus={() => open && setActive(c.slug)}
                   className={cn(
-                    "flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium whitespace-nowrap transition-colors xl:px-2.5",
-                    open && active === c.slug ? "bg-ink-100 text-ink-900" : "text-ink-700 hover:bg-ink-50 hover:text-ink-900",
-                    pathname === `/c/${c.slug}` && "text-brand-700",
+                    "flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors xl:px-3",
+                    open && active === c.slug ? "bg-brand-50 text-brand-800" : "text-ink-700 hover:bg-ink-50 hover:text-ink-900",
+                    pathname === `/c/${c.slug}` && "bg-brand-50 font-semibold text-brand-700",
                   )}
                 >
                   <NamedIcon name={c.icon} size={15} className="hidden text-ink-500 xl:block" />

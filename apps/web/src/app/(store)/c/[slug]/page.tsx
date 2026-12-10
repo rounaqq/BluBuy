@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { ListingView, parseFilters, toQuery } from "@/components/store/listing";
 import { ProductCard } from "@/components/store/product-card";
 import { Rail, RailItem } from "@/components/store/rail";
@@ -17,16 +18,21 @@ export async function generateMetadata(props: PageProps<"/c/[slug]">): Promise<M
 }
 
 const BLURB: Record<string, string> = {
-  mobiles: "5G phones, tablets and the accessories that go with them, with 7 day replacement and no cost EMI.",
-  electronics: "Laptops, audio, cameras and wearables from verified brands, backed by brand warranty.",
-  fashion: "Everyday cotton, festive ethnic wear and footwear, with free 10 day exchange.",
-  home: "Furniture, lighting and kitchenware from independent studios across India.",
-  appliances: "Kitchen and home appliances with installation and 2 year warranties.",
-  beauty: "Skincare, fragrance and makeup, sealed and sourced directly from brands and authorised distributors.",
-  grocery: "Coffee, tea, dry fruits and pantry staples, freshly packed and FSSAI certified.",
-  books: "Fiction, non-fiction and collectible hardcovers, delivered in protective packaging.",
-  sports: "Gear for yoga, the gym, cricket and cycling, built for daily training.",
-  toys: "Safe, BIS certified toys and baby essentials that grow with your child.",
+  "mens-wear": "Discover timeless styles for every occasion.",
+  "womens-wear": "Modern silhouettes, breathable linens, and effortless everyday layers.",
+  "ethnic-wear": "Handwoven silks and artisanal block-printed cottons crafted across India.",
+  "western-wear": "Contemporary co-ords, structured blazers, and relaxed street staples.",
+  "kids-wear": "Soft, GOTS-certified organic cotton essentials built for active play.",
+  accessories: "Leather totes, minimalist court sneakers, classic watches, and polarised eyewear.",
+};
+
+const HERO_IMAGE: Record<string, string> = {
+  "mens-wear": "/images/banners/cat-mens.jpg",
+  "womens-wear": "/images/banners/cat-womens.jpg",
+  "ethnic-wear": "/images/banners/hero-ethnic.jpg",
+  "western-wear": "/images/banners/cat-western.jpg",
+  "kids-wear": "/images/banners/cat-kids.jpg",
+  accessories: "/images/banners/promo-accessories.jpg",
 };
 
 export default async function CategoryPage(props: PageProps<"/c/[slug]">) {
@@ -47,22 +53,47 @@ export default async function CategoryPage(props: PageProps<"/c/[slug]">) {
   const best = live.filter(inStock).sort((a, b) => b.soldLast30d - a.soldLast30d).slice(0, 10);
   const brandsHere = topBrandsIn(catalog.products, cat.id);
 
+  const heroSrc = HERO_IMAGE[cat.slug] ?? cat.image;
+
   const intro = curated ? (
     <div className="mt-4 lg:mt-5">
-      <div className="relative overflow-hidden rounded-2xl bg-ink-900">
-        {cat.image && <Image src={cat.image} alt="" fill loading="eager" sizes="100vw" className="object-cover opacity-60" />}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/85 via-ink-950/50 to-transparent" aria-hidden="true" />
-        <div className="relative max-w-xl px-6 py-10 text-white lg:px-12 lg:py-14">
-          <p className="text-xs font-semibold tracking-wider text-white/70 uppercase">{live.length} products, {brandsHere.length} brands</p>
-          <p className="mt-2 font-display text-3xl font-semibold tracking-tight lg:text-[40px] lg:leading-tight">{cat.name}</p>
-          {BLURB[cat.slug] && <p className="mt-2 text-[15px] leading-relaxed text-white/80">{BLURB[cat.slug]}</p>}
+      <div className="relative overflow-hidden rounded-3xl bg-brand-950 shadow-card">
+        {heroSrc && (
+          <Image
+            src={heroSrc}
+            alt=""
+            fill
+            loading="eager"
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+        )}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-950/15"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-xl px-6 py-10 text-white sm:px-10 lg:px-12 lg:py-14">
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-widest text-brand-100 uppercase">
+            <span>
+              {live.length} products, {brandsHere.length} brands
+            </span>
+            <span className="h-px w-10 bg-white/40" aria-hidden="true" />
+          </p>
+          <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[44px] lg:leading-tight">{cat.name}</h1>
+          {BLURB[cat.slug] && <p className="mt-2.5 text-[15px] leading-relaxed text-brand-100">{BLURB[cat.slug]}</p>}
+          <Link
+            href={`${basePath}?sort=popularity`}
+            className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-ink-900 shadow-xs transition-colors hover:bg-brand-50"
+          >
+            Shop Collection <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 
       {subs.length > 0 && (
         <section aria-labelledby="cat-subs" className="mt-10">
           <SectionTitle id="cat-subs" title={`Shop ${cat.name.toLowerCase()} by type`} />
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-7 lg:gap-5">
+          <ul className={`grid grid-cols-2 gap-4 ${subs.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"} lg:gap-5`}>
             {subs.map((s) => (
               <li key={s.id}>
                 <Link href={`${basePath}?sub=${encodeURIComponent(s.name)}`} className="group block text-center">
@@ -105,7 +136,7 @@ export default async function CategoryPage(props: PageProps<"/c/[slug]">) {
               <li key={b.id}>
                 <Link
                   href={`${basePath}?brand=${b.slug}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line px-4 text-sm font-medium text-ink-800 transition-colors hover:border-ink-300"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium text-ink-800 transition-colors hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-800"
                 >
                   {b.name}
                 </Link>

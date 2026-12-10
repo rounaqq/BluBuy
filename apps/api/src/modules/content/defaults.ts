@@ -737,31 +737,59 @@ export const DEFAULT_ABOUT: AboutDoc = {
 /** Matched to products by slug when inserted; a spotlight whose product is not in the catalogue is skipped. */
 export const DEFAULT_SPOTLIGHTS: DefaultSpotlight[] = [
   {
-    "brand": "Kestrel",
-    "tagline": "Laptops engineered in Bengaluru",
-    "productSlug": "laptop-air",
-    "tone": "#eef1f6",
-    "image": "/images/products/laptop-air.jpg"
-  },
-  {
-    "brand": "Auralis",
-    "tagline": "Sound, with nothing in the way",
-    "productSlug": "headphones-studio",
-    "tone": "#f1efea",
-    "image": "/images/products/headphones-studio.jpg"
-  },
-  {
-    "brand": "Kiln & Co",
-    "tagline": "Handmade stoneware from Khurja",
-    "productSlug": "vase-ceramic",
-    "tone": "#f4efe8",
-    "image": "/images/products/vase-ceramic.jpg"
-  },
-  {
     "brand": "Linen & Loom",
-    "tagline": "Everyday cotton, honestly made",
-    "productSlug": "tee-classic",
-    "tone": "#eef0ee",
-    "image": "/images/products/tee-classic.jpg"
+    "tagline": "Breathable cotton & linen, honestly made",
+    "productSlug": "mens-oxford-shirt",
+    "tone": "#eef7f4",
+    "image": "/images/products/mens-shirt.jpg"
+  },
+  {
+    "brand": "Northbound",
+    "tagline": "Rugged denim & tailored everyday staples",
+    "productSlug": "jacket-denim",
+    "tone": "#f1f4f6",
+    "image": "/images/products/jacket-denim.jpg"
+  },
+  {
+    "brand": "Rangrez",
+    "tagline": "Handcrafted ethnic weaves from Jaipur & Kanchipuram",
+    "productSlug": "ethnic-emerald-saree",
+    "tone": "#eef6f1",
+    "image": "/images/products/ethnic-saree.jpg"
+  },
+  {
+    "brand": "Maison Vara",
+    "tagline": "Modern tailoring & vegetable-tanned leather",
+    "productSlug": "womens-linen-blazer",
+    "tone": "#f4f2ee",
+    "image": "/images/products/womens-blazer.jpg"
+  },
+  {
+    "brand": "Solace",
+    "tagline": "Contemporary western co-ords & eyewear",
+    "productSlug": "womens-linen-coords",
+    "tone": "#f2f5f2",
+    "image": "/images/products/womens-coords.jpg"
+  },
+  {
+    "brand": "Stride",
+    "tagline": "Minimalist court sneakers & city runners",
+    "productSlug": "sneakers-white",
+    "tone": "#f4f5f7",
+    "image": "/images/products/sneakers-white.jpg"
+  },
+  {
+    "brand": "Little Oak",
+    "tagline": "GOTS-certified organic cotton for kids",
+    "productSlug": "kids-bomber-set",
+    "tone": "#f3f6f1",
+    "image": "/images/products/kids-jacket.jpg"
+  },
+  {
+    "brand": "Meridian",
+    "tagline": "Classic timepieces built for daily wear",
+    "productSlug": "watch-analog",
+    "tone": "#f5f2ed",
+    "image": "/images/products/watch-analog.jpg"
   }
 ];

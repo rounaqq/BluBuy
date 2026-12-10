@@ -15,8 +15,8 @@ export function featuredOffer(p: Product) {
 }
 
 export function cardBadge(p: Product, deal?: boolean): { label: string; className: string } | null {
-  if (deal || p.tags.includes("deal")) return { label: "Deal", className: "bg-accent-400 text-ink-950" };
-  if (p.tags.includes("bestseller")) return { label: "Bestseller", className: "bg-ink-900 text-white" };
+  if (deal || p.tags.includes("deal")) return { label: "Deal", className: "bg-brand-600 text-white" };
+  if (p.tags.includes("bestseller")) return { label: "Bestseller", className: "bg-brand-900 text-white" };
   if (p.tags.includes("new")) return { label: "New", className: "bg-brand-600 text-white" };
   return null;
 }
@@ -63,7 +63,7 @@ export function ProductCard({
   const vs = variantSummary(p);
 
   return (
-    <article className={cn("group relative flex flex-col", className)}>
+    <article className={cn("group relative flex h-full w-full flex-col rounded-2xl border border-line bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-raised", className)}>
       <div className="relative aspect-square overflow-hidden rounded-xl bg-ink-50">
         <Image
           src={p.image}
@@ -74,7 +74,7 @@ export function ProductCard({
           className={cn("object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]", !available && "opacity-60 grayscale-[30%]")}
         />
         {badge && (
-          <span className={cn("absolute top-2.5 left-2.5 rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wide", badge.className)}>{badge.label}</span>
+          <span className={cn("absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide", badge.className)}>{badge.label}</span>
         )}
         <WishlistButton productId={p.id} title={p.title} className="absolute top-2 right-2" />
         {!available && (
@@ -83,9 +83,9 @@ export function ProductCard({
       </div>
 
       <div className="mt-3 flex flex-1 flex-col px-0.5">
-        <p className="truncate text-[13px] font-semibold text-ink-900">{brand}</p>
-        <h3 className="mt-0.5 text-sm leading-5 font-normal text-ink-700">
-          <Link href={`/p/${p.slug}`} title={p.title} className="line-clamp-2 after:absolute after:inset-0 after:z-[1] after:rounded-xl hover:text-ink-900">
+        <p className="truncate text-xs font-semibold text-ink-500">{brand}</p>
+        <h3 className="mt-0.5 text-sm leading-5 font-medium text-ink-900">
+          <Link href={`/p/${p.slug}`} title={p.title} className="line-clamp-2 after:absolute after:inset-0 after:z-[1] after:rounded-2xl hover:text-brand-700">
             {p.title}
           </Link>
         </h3>
@@ -114,11 +114,11 @@ export function ProductCard({
         {showAdd && (
           <div className="mt-auto pt-3">
             {available && !p.variants.length ? (
-              <AddToCartButton productId={p.id} className="w-full" />
+              <AddToCartButton productId={p.id} className="w-full rounded-full" />
             ) : (
               <Link
                 href={`/p/${p.slug}`}
-                className="relative z-10 flex h-8 w-full items-center justify-center rounded-lg border border-line-strong text-[13px] font-medium text-ink-800 transition-colors hover:bg-ink-50"
+                className="relative z-10 flex h-9 w-full items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-[13px] font-semibold text-brand-700 transition-colors hover:bg-brand-600 hover:text-white"
               >
                 {available ? "Choose options" : "See similar"}
               </Link>

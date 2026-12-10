@@ -169,7 +169,7 @@ export function VariantPicker() {
                     onClick={() => select(v.name, x.label)}
                     className={cn(
                       "flex min-w-14 flex-col items-center justify-center rounded-xl border px-3.5 py-2 text-sm font-medium transition-colors",
-                      on ? "border-ink-900 bg-ink-900 text-white" : "border-line-strong text-ink-800 hover:border-ink-500",
+                      on ? "border-brand-600 bg-brand-600 text-white" : "border-line-strong bg-white text-ink-800 hover:border-brand-400",
                       !x.available && "cursor-not-allowed border-dashed text-ink-400 line-through hover:border-line-strong",
                     )}
                   >
@@ -219,7 +219,7 @@ function DeliveryModule() {
   };
 
   return (
-    <div className="rounded-xl bg-ink-50 p-4">
+    <div className="rounded-xl border border-brand-100 bg-brand-50/55 p-4">
       <div className="flex items-center justify-between gap-2 text-[13px]">
         <span className="flex min-w-0 items-center gap-1.5 text-ink-700">
           <MapPin size={15} className="shrink-0 text-ink-500" aria-hidden="true" />
@@ -254,7 +254,7 @@ function DeliveryModule() {
             aria-describedby={error ? "pdp-pin-err" : undefined}
             className="h-10 min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-3 text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none"
           />
-          <button type="submit" className="h-10 rounded-lg bg-ink-900 px-4 text-sm font-medium text-white hover:bg-ink-800">
+          <button type="submit" className="h-10 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">
             Check
           </button>
         </form>
@@ -288,7 +288,7 @@ function DeliveryModule() {
           {price >= 10000 && (
             <li className="flex gap-2.5">
               <Lock size={16} className="mt-px shrink-0 text-ink-600" aria-hidden="true" />
-              <span className="text-ink-700">AltasGoods Secure Delivery: share a one-time code at the door</span>
+              <span className="text-ink-700">BluBuy Secure Delivery: share a one-time code at the door</span>
             </li>
           )}
           {data.large && (
@@ -313,7 +313,7 @@ function QtyStepper() {
       <span className="text-sm text-ink-600" id="pdp-qty-label">
         Quantity
       </span>
-      <div className="flex h-10 items-center rounded-lg border border-line-strong" role="group" aria-labelledby="pdp-qty-label">
+      <div className="flex h-10 items-center rounded-full border border-line-strong bg-white" role="group" aria-labelledby="pdp-qty-label">
         <button type="button" onClick={() => setQty(qty - 1)} disabled={qty <= 1} aria-label="Decrease quantity" className="flex size-10 items-center justify-center text-ink-700 disabled:text-ink-300">
           <Minus size={15} aria-hidden="true" />
         </button>
@@ -366,8 +366,8 @@ export function BuyBox() {
       )}
 
       <div id="buy-actions" className="mt-4 flex flex-col gap-2.5">
-        <AddToCartButton productId={data.id} variant={variantLabel} qty={qty} disabled={!inStock} size="lg" style="primary" className="w-full" />
-        <BuyNowButton productId={data.id} variant={variantLabel} qty={qty} disabled={!inStock} className="w-full" />
+        <AddToCartButton productId={data.id} variant={variantLabel} qty={qty} disabled={!inStock} size="lg" style="primary" className="w-full rounded-full" />
+        <BuyNowButton productId={data.id} variant={variantLabel} qty={qty} disabled={!inStock} className="w-full rounded-full" />
       </div>
 
       <button
@@ -392,8 +392,8 @@ export function BuyBox() {
             <PackageCheck size={15} className="mt-px shrink-0 text-ink-500" aria-hidden="true" />
           )}
           <dd className="text-ink-700">
-            Sold and shipped by AltasGoods
-            {o.assured && <span className="block text-xs font-medium text-brand-700">AltasGoods Assured: extra quality checks</span>}
+            Sold and shipped by BluBuy
+            {o.assured && <span className="block text-xs font-medium text-brand-700">BluBuy Assured: extra quality checks</span>}
           </dd>
         </div>
         <div className="flex items-start gap-2.5">

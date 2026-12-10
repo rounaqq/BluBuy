@@ -27,16 +27,16 @@ const code = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AltasGoods: Shop smarter, live better",
-    template: "%s | AltasGoods",
+    default: "BluBuy: Modern Clothing & Fashion Store",
+    template: "%s | BluBuy",
   },
   description:
-    "AltasGoods is India's elegant marketplace for electronics, fashion, home and more. Fast delivery, easy returns and secure payments.",
-  applicationName: "AltasGoods",
+    "BluBuy is India's modern clothing destination for Men's Wear, Women's Wear, Ethnic Wear, Western Wear, Kids' Wear, and Accessories. Fast delivery, easy 10-day returns and secure payments.",
+  applicationName: "BluBuy",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2358e0",
+  themeColor: "#0f6b4e",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

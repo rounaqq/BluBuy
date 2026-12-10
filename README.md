@@ -1,6 +1,6 @@
-# AltasGoods
+# BluBuy (Cloned AltasGoods Fashion Storefront)
 
-AltasGoods is an online store for India. One business sells its own catalog. There is a storefront for shoppers and separate workspaces for the store's staff, support agents and shipping.
+BluBuy is an online clothing and fashion store for India (rebranded locally from the AltasGoods clone). One business sells its own curated catalog across Men's Wear, Women's Wear, Ethnic Wear, Western Wear, Kids' Wear, and Accessories. There is a storefront for shoppers and separate workspaces for the store's staff, support agents and shipping.
 
 The code is finished and tested against stand-ins for every outside service. What remains is connecting the real accounts (Razorpay, Shiprocket, SMTP) and deploying to production. This README is written for the developer doing that.
 

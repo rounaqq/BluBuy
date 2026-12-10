@@ -386,7 +386,7 @@ function FilterPanel({ base, f, basePath, mode }: { base: Product[]; f: Filters;
       </FilterGroup>
 
       <FilterGroup title="Programs and availability">
-        <Option href={href({ assured: !f.assured })} active={f.assured} label="AltasGoods Assured" count={count("assured", (p) => p.assured)} />
+        <Option href={href({ assured: !f.assured })} active={f.assured} label="BluBuy Assured" count={count("assured", (p) => p.assured)} />
         <Option href={href({ avail: !f.avail })} active={f.avail} label="Include out of stock" count={count("avail", (p) => !inStock(p))} />
       </FilterGroup>
     </div>
@@ -431,7 +431,7 @@ export function ListingView({
   if (f.discount) chips.push({ label: `${f.discount}% off or more`, href: href({ discount: "" }) });
   if (f.delivery) chips.push({ label: DELIVERY_OPTIONS.find((d) => d.key === f.delivery)?.label ?? "", href: href({ delivery: "" }) });
   if (f.cod) chips.push({ label: "Pay on delivery", href: href({ cod: false }) });
-  if (f.assured) chips.push({ label: "AltasGoods Assured", href: href({ assured: false }) });
+  if (f.assured) chips.push({ label: "BluBuy Assured", href: href({ assured: false }) });
   if (f.avail) chips.push({ label: "Including out of stock", href: href({ avail: false }) });
 
   const clearHref = `${basePath}${toQuery(f, { cat: "", sub: "", brands: [], price: "", min: "", max: "", rating: "", discount: "", assured: false, delivery: "", cod: false, avail: false })}`;
@@ -465,10 +465,10 @@ export function ListingView({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[256px_1fr] lg:gap-10">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[264px_1fr] lg:gap-8">
         <aside aria-label="Filters" className="hidden lg:block">
-          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 scrollbar-thin">
-            <div className="flex items-center justify-between pb-1">
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-xs scrollbar-thin">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <p className="font-display text-base font-semibold text-ink-900">Filters</p>
               {chips.length > 0 && (
                 <Link href={clearHref} scroll={false} className="text-[13px] font-semibold text-brand-700 hover:underline">
@@ -502,7 +502,7 @@ export function ListingView({
           )}
 
           {pageItems.length ? (
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:gap-x-6 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-5 xl:grid-cols-4">
               {pageItems.map((p, i) => (
                 <li key={p.id} className="flex">
                   <ProductCard
@@ -516,14 +516,14 @@ export function ListingView({
               ))}
             </ul>
           ) : (
-            <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-ink-50 text-ink-500 ring-1 ring-line">
+            <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong bg-white px-6 py-16 text-center">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
                 <SearchX size={22} strokeWidth={1.7} aria-hidden="true" />
               </span>
               <h2 className="mt-4 text-lg font-semibold text-ink-900">Nothing matches these filters</h2>
               <div className="mt-1 max-w-md text-sm text-ink-500">{emptyHint ?? "Try removing a filter or searching with fewer words."}</div>
               {chips.length > 0 && (
-                <Link href={clearHref} className="mt-5 inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">
+                <Link href={clearHref} className="mt-5 inline-flex h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
                   Clear all filters
                 </Link>
               )}

@@ -43,8 +43,8 @@ export function CartView({ catalog, coupons: all, children }: { catalog: CartCat
       </div>
 
       {empty ? (
-        <div className="mt-6 flex flex-col items-center rounded-2xl border border-line px-6 py-16 text-center">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-ink-50 text-ink-500 ring-1 ring-line">
+        <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-white px-6 py-16 text-center shadow-xs">
+          <span className="flex size-14 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100">
             <ShoppingBag size={26} strokeWidth={1.6} aria-hidden="true" />
           </span>
           <h2 className="mt-4 text-lg font-semibold text-ink-900">Your cart is empty</h2>
@@ -52,10 +52,10 @@ export function CartView({ catalog, coupons: all, children }: { catalog: CartCat
             {saved.length ? "Items you saved for later are below. Move them back when you are ready." : "Explore the Big Days deals or pick up where you left off."}
           </p>
           <div className="mt-5 flex gap-3">
-            <Link href="/deals" className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700">
+            <Link href="/deals" className="inline-flex h-10 items-center rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
               See today&apos;s deals
             </Link>
-            <Link href="/account/wishlist" className="inline-flex h-10 items-center rounded-lg border border-line-strong px-4 text-sm font-medium text-ink-800 hover:bg-ink-50">
+            <Link href="/account/wishlist" className="inline-flex h-10 items-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink-800 hover:bg-ink-50">
               Open wishlist
             </Link>
           </div>
@@ -71,7 +71,7 @@ export function CartView({ catalog, coupons: all, children }: { catalog: CartCat
                   <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-ink-25 px-4 py-3 sm:px-5">
                     <p className="flex items-center gap-2 text-[13px] text-ink-700">
                       <BadgeCheck size={15} className="text-brand-700" aria-hidden="true" />
-                      Shipped together by AltasGoods
+                      Shipped together by BluBuy
                     </p>
                     <p className="flex items-center gap-1.5 text-[13px] text-ink-700">
                       <Truck size={15} className="text-ink-500" aria-hidden="true" />

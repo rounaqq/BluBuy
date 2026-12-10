@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { BadgeCheck, MessageCircleQuestion, Plus, Search, ShoppingCart, ThumbsUp } from "lucide-react";
 import { cn, formatINR } from "@/lib/utils";
 import { useCart } from "./cart-context";
@@ -187,19 +187,22 @@ export function FrequentlyBoughtTogether({ items }: { items: FbtItem[] }) {
           const isMain = i === 0;
           const on = isMain || !!picked[it.id];
           return (
-            <li key={it.id} className="flex items-center gap-2 sm:flex-1 sm:flex-col sm:items-stretch">
+            <Fragment key={it.id}>
               {i > 0 && (
-                <span className="hidden size-7 shrink-0 items-center justify-center self-center rounded-full bg-ink-100 text-ink-500 sm:-mx-1 sm:my-0 sm:flex" aria-hidden="true">
-                  <Plus size={14} />
-                </span>
+                <li aria-hidden="true" className="hidden shrink-0 items-center justify-center self-center sm:flex">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-ink-100 text-ink-500">
+                    <Plus size={14} />
+                  </span>
+                </li>
               )}
-              <label
-                className={cn(
-                  "flex flex-1 cursor-pointer gap-3 rounded-xl border p-3 transition-colors sm:flex-col",
-                  on ? "border-brand-300 bg-brand-50/40" : "border-line hover:border-line-strong",
-                  isMain && "cursor-default",
-                )}
-              >
+              <li className="flex sm:flex-1">
+                <label
+                  className={cn(
+                    "flex flex-1 cursor-pointer gap-3 rounded-xl border p-3 transition-colors sm:flex-col",
+                    on ? "border-brand-300 bg-brand-50/40" : "border-line hover:border-line-strong",
+                    isMain && "cursor-default",
+                  )}
+                >
                 <span className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-ink-50 sm:aspect-square sm:size-auto sm:w-full">
                   <Image src={it.image} alt="" fill sizes="160px" className="object-cover" />
                 </span>
@@ -224,10 +227,11 @@ export function FrequentlyBoughtTogether({ items }: { items: FbtItem[] }) {
                       )}
                     </span>
                   </span>
-                  <span className="mt-1.5 pl-6 text-sm font-semibold text-ink-900 tabular-nums">{formatINR(it.price)}</span>
+                  <span className="mt-auto pt-1.5 pl-6 text-sm font-semibold text-ink-900 tabular-nums">{formatINR(it.price)}</span>
                 </span>
               </label>
-            </li>
+              </li>
+            </Fragment>
           );
         })}
       </ul>

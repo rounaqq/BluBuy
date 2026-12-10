@@ -422,7 +422,7 @@ export function CheckoutFlow({
               ))}
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-ink-500">
-              Nothing has been added to your order for you: no insurance, extended warranty or donations. AltasGoods issues one GST invoice for your order.
+              Nothing has been added to your order for you: no insurance, extended warranty or donations. BluBuy issues one GST invoice for your order.
             </p>
             <StepActions>
               <button type="button" onClick={next} className="h-11 rounded-xl bg-brand-600 px-6 text-sm font-semibold text-white hover:bg-brand-700">
@@ -442,7 +442,7 @@ export function CheckoutFlow({
               </PayOption>
               <PayOption id="card" icon={CreditCard} title="Credit or debit card" sub="Visa, Mastercard, RuPay and more" method={method} setMethod={setMethod}>
                 <p className="text-sm text-ink-600">
-                  You enter your card details in Razorpay&apos;s secure window. AltasGoods never sees or stores your card number.
+                  You enter your card details in Razorpay&apos;s secure window. BluBuy never sees or stores your card number.
                 </p>
               </PayOption>
               <PayOption id="netbanking" icon={Landmark} title="Net banking" sub="Pay from your bank account" method={method} setMethod={setMethod}>
@@ -469,7 +469,7 @@ export function CheckoutFlow({
                 last
               >
                 <p className="text-sm text-ink-600">
-                  Keep {formatINR(payable)} ready or pay by UPI when your order arrives. AltasGoods never charges a fee for paying on delivery.
+                  Keep {formatINR(payable)} ready or pay by UPI when your order arrives. BluBuy never charges a fee for paying on delivery.
                 </p>
               </PayOption>
             </fieldset>
@@ -480,7 +480,7 @@ export function CheckoutFlow({
               </p>
             )}
             <div className="mt-5 hidden flex-col gap-3 sm:flex sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-ink-500">By placing this order you agree to AltasGoods&apos;s terms of use and return policy.</p>
+              <p className="text-xs text-ink-500">By placing this order you agree to BluBuy&apos;s terms of use and return policy.</p>
               <button
                 type="button"
                 onClick={place}
@@ -498,7 +498,7 @@ export function CheckoutFlow({
           <PriceDetails totals={totals} totalLabel={step === 4 ? "Amount payable" : "Order total"} />
           <div className="rounded-2xl border border-line bg-white p-4 text-[13px] text-ink-600">
             <p className="flex items-center gap-2 font-semibold text-ink-900">
-              <ShieldCheck size={15} className="text-success-600" aria-hidden="true" /> AltasGoods Guarantee
+              <ShieldCheck size={15} className="text-success-600" aria-hidden="true" /> BluBuy Guarantee
             </p>
             <p className="mt-1">Get the item you ordered or your money back.</p>
           </div>
@@ -742,12 +742,12 @@ function AddressForm({
           type="button"
           onClick={save}
           disabled={saving}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:bg-brand-300"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700 disabled:bg-brand-300"
         >
           {saving && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
           Save and use this address
         </button>
-        <button type="button" onClick={onCancel} className="h-10 rounded-lg px-4 text-sm font-medium text-ink-700 hover:bg-ink-100">
+        <button type="button" onClick={onCancel} className="h-10 rounded-full px-4 text-sm font-medium text-ink-700 hover:bg-ink-100">
           Cancel
         </button>
       </div>

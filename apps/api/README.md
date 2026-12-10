@@ -1,6 +1,6 @@
-# AltasGoods API
+# BluBuy API (AltasGoods Backend)
 
-The store's backend: a NestJS 12 modular monolith on PostgreSQL 16 (Drizzle ORM) and Redis. It serves the web app today and the Flutter apps next, through one OpenAPI contract.
+The store's backend: a NestJS 12 modular monolith on PostgreSQL (Drizzle ORM) and Redis. It serves the BluBuy clothing storefront today and the Flutter apps next, through one OpenAPI contract.
 
 ## Run it
 

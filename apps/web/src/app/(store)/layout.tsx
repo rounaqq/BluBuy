@@ -12,8 +12,8 @@ import { staffWorkspaceLinks } from "@/lib/api/staff";
 
 export const metadata: Metadata = {
   title: {
-    default: "AltasGoods: Shop smarter, live better",
-    template: "%s | AltasGoods",
+    default: "BluBuy: Modern Clothing & Fashion Store",
+    template: "%s | BluBuy",
   },
 };
 

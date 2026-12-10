@@ -151,7 +151,7 @@ export default async function ProductPage(props: PageProps<"/p/[slug]">) {
                 <Stars value={p.rating} size={15} />
                 <span className="text-brand-700">{formatNumber(p.ratingCount)} ratings</span>
               </Link>
-              {p.assured && <AssuredMark label="AltasGoods Assured" className="text-[13px]" />}
+              {p.assured && <AssuredMark label="BluBuy Assured" className="text-[13px]" />}
             </div>
             {p.soldLast30d >= 100 && (
               <p className="mt-2 text-[13px] text-ink-600">
@@ -323,18 +323,18 @@ export default async function ProductPage(props: PageProps<"/p/[slug]">) {
           <p className="mt-2 text-sm font-medium text-ink-900">{warranty}</p>
           <p className="mt-1 text-sm leading-relaxed text-ink-600">
             {warranty.startsWith("No")
-              ? "This product is covered by AltasGoods returns and the AltasGoods Guarantee instead."
-              : `Claim with ${brand.name} using your AltasGoods invoice. Keep the box and accessories for faster service.`}
+              ? "This product is covered by BluBuy returns and the BluBuy Guarantee instead."
+              : `Claim with ${brand.name} using your BluBuy invoice. Keep the box and accessories for faster service.`}
           </p>
           <p className="mt-3 text-[13px] leading-relaxed text-ink-500">
-            AltasGoods Guarantee: if your item does not arrive or is not as described, we make it right.
+            BluBuy Guarantee: if your item does not arrive or is not as described, we make it right.
           </p>
         </div>
         <div className="rounded-2xl border border-line p-5 lg:p-6">
           <p className="flex items-center gap-2 text-base font-semibold text-ink-900">
-            <Building2 size={18} className="text-ink-500" aria-hidden="true" /> Sold by AltasGoods
+            <Building2 size={18} className="text-ink-500" aria-hidden="true" /> Sold by BluBuy
           </p>
-          <p className="mt-2 text-sm text-ink-600">Sold, packed and shipped by AltasGoods.</p>
+          <p className="mt-2 text-sm text-ink-600">Sold, packed and shipped by BluBuy.</p>
           <dl className="mt-2 flex flex-col gap-1.5 text-[13px] leading-relaxed">
             <div>
               <dt className="inline text-ink-500">Legal name: </dt>

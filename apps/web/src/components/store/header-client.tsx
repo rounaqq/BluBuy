@@ -75,7 +75,7 @@ function SearchShell({
   const catLabel = categories.find((c) => c.slug === cat)?.name ?? "All";
   return (
     <form action="/s" method="get" role="search" onSubmit={onSubmit} className={cn("relative", className)}>
-      <div className="group flex h-11 w-full items-stretch rounded-xl border border-line-strong bg-ink-50 transition-colors focus-within:border-brand-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-100">
+      <div className="group flex h-11 w-full items-stretch rounded-full border border-line-strong bg-ink-50 transition-colors focus-within:border-brand-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-100">
         <label htmlFor={`${id}-cat`} className="sr-only">
           Search in category
         </label>
@@ -95,14 +95,14 @@ function SearchShell({
           </select>
           <span
             aria-hidden="true"
-            className="pointer-events-none flex h-full max-w-40 items-center gap-1.5 rounded-l-xl border-r border-line bg-ink-100/70 pr-2.5 pl-3.5 text-[13px] font-medium text-ink-700"
+            className="pointer-events-none flex h-full max-w-40 items-center gap-1.5 rounded-l-full border-r border-line bg-ink-100/70 pr-3 pl-4 text-[13px] font-medium text-ink-700"
           >
             <span className="truncate">{catLabel}</span>
             <ChevronDown size={14} className="shrink-0 text-ink-500" />
           </span>
         </div>
         <label htmlFor={`${id}-q`} className="sr-only">
-          Search AltasGoods
+          Search BluBuy
         </label>
         <input
           id={`${id}-q`}
@@ -111,13 +111,13 @@ function SearchShell({
           {...(onQ ? { value: q, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onQ(e.target.value) } : { defaultValue: q })}
           placeholder="Search products and brands"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent px-3.5 text-[15px] text-ink-900 placeholder:text-ink-400 focus:outline-none sm:text-sm"
+          className="min-w-0 flex-1 bg-transparent px-4 text-[15px] text-ink-900 placeholder:text-ink-400 focus:outline-none sm:text-sm"
           {...inputProps}
         />
         <button
           type="submit"
           aria-label="Search"
-          className="m-1 flex w-11 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white transition-colors hover:bg-brand-700"
+          className="m-1 flex w-11 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-colors hover:bg-brand-700"
         >
           <Search size={18} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -415,11 +415,11 @@ export function AccountMenu({ customer }: { customer: Customer }) {
         <div id={menuId} className="absolute top-full right-0 z-50 mt-1.5 w-72 rounded-2xl border border-line bg-white p-2 shadow-pop animate-fade-in">
           {!customer.signedIn ? (
             <div className="rounded-xl bg-ink-50 p-3">
-              <Link href="/login" className="flex h-10 w-full items-center justify-center rounded-lg bg-brand-600 text-sm font-semibold text-white hover:bg-brand-700">
+              <Link href="/login" className="flex h-10 w-full items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white hover:bg-brand-700">
                 Sign in
               </Link>
               <p className="mt-2 text-center text-xs text-ink-500">
-                New to AltasGoods?{" "}
+                New to BluBuy?{" "}
                 <Link href="/signup" className="font-semibold text-brand-700 hover:underline">
                   Create an account
                 </Link>

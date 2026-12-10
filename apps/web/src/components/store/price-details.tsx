@@ -28,7 +28,7 @@ export function PriceDetails({
   const payable = Math.max(0, totals.total - extraOff);
   const savings = totals.savings + extraOff;
   return (
-    <section aria-label="Price details" className={cn("rounded-2xl border border-line bg-white", className)}>
+    <section aria-label="Price details" className={cn("rounded-2xl border border-line bg-white shadow-card", className)}>
       <h2 className="border-b border-line px-5 py-3.5 text-xs font-semibold tracking-wider text-ink-500 uppercase">Price details</h2>
       <dl className="flex flex-col gap-3 px-5 py-4 text-sm">
         <Row label={`Price (${totals.itemCount} item${totals.itemCount === 1 ? "" : "s"})`} value={formatINR(totals.mrpTotal)} hint="Sum of M.R.P." />
@@ -56,9 +56,9 @@ export function PriceDetails({
         <dd className="font-display text-xl font-semibold text-ink-900 tabular-nums">{formatINR(payable)}</dd>
       </dl>
       {savings > 0 && (
-        <p className="mx-5 mb-4 rounded-lg bg-success-50 px-3 py-2 text-[13px] font-semibold text-success-700">You will save {formatINR(savings)} on this order</p>
+        <p className="mx-5 mb-4 rounded-xl bg-brand-50 px-3.5 py-2.5 text-[13px] font-semibold text-brand-700 ring-1 ring-brand-100">You will save {formatINR(savings)} on this order</p>
       )}
-      <p className="mx-5 mb-4 text-xs leading-relaxed text-ink-500">Prices include GST. AltasGoods adds no payment handling or cash on delivery charges.</p>
+      <p className="mx-5 mb-4 text-xs leading-relaxed text-ink-500">Prices include GST. BluBuy adds no payment handling or cash on delivery charges.</p>
       {footer && <div className="border-t border-line px-5 py-4">{footer}</div>}
     </section>
   );

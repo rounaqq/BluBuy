@@ -69,5 +69,5 @@ export function Rail({ children, label, className }: { children: ReactNode; labe
 
 /** Fixed-width slot for a card inside a Rail. */
 export function RailItem({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("w-[44vw] max-w-56 shrink-0 snap-start sm:w-52 lg:w-[calc((100%-5*1.5rem)/6)] lg:max-w-none", className)}>{children}</div>;
+  return <div className={cn("flex w-[44vw] max-w-56 shrink-0 snap-start sm:w-52 lg:w-[calc((100%-5*1.5rem)/6)] lg:max-w-none", className)}>{children}</div>;
 }

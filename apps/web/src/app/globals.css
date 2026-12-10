@@ -10,44 +10,44 @@
   --font-display: var(--font-heading), var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand blue */
-  --color-brand-50: #f2f7ff;
-  --color-brand-100: #e2edff;
-  --color-brand-200: #c5dbff;
-  --color-brand-300: #98bdff;
-  --color-brand-400: #6193ff;
-  --color-brand-500: #3a70f3;
-  --color-brand-600: #2358e0;
-  --color-brand-700: #1a48bc;
-  --color-brand-800: #163a95;
-  --color-brand-900: #112c6f;
-  --color-brand-950: #0a1b43;
+  /* Brand: Forest Emerald (matches reference theme) */
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d5ede4;
+  --color-brand-200: #addbc9;
+  --color-brand-300: #7ac2a8;
+  --color-brand-400: #47a685;
+  --color-brand-500: #1d8664;
+  --color-brand-600: #0f6b4e;
+  --color-brand-700: #0b553e;
+  --color-brand-800: #094331;
+  --color-brand-900: #083427;
+  --color-brand-950: #05241b;
 
-  /* Ink: cool neutral scale for text, borders and surfaces */
-  --color-ink-25: #fcfcfd;
-  --color-ink-50: #f8f9fb;
-  --color-ink-100: #f1f3f6;
-  --color-ink-200: #e4e7ec;
-  --color-ink-300: #d0d5dd;
-  --color-ink-400: #858fa1;
-  --color-ink-500: #667085;
-  --color-ink-600: #475467;
-  --color-ink-700: #344054;
-  --color-ink-800: #1d2939;
-  --color-ink-900: #101828;
-  --color-ink-950: #0b1120;
+  /* Ink: crisp neutral scale with subtle sage tint for surfaces */
+  --color-ink-25: #fcfdfd;
+  --color-ink-50: #f4f7f5;
+  --color-ink-100: #eaf0ec;
+  --color-ink-200: #dde5e0;
+  --color-ink-300: #c8d3cc;
+  --color-ink-400: #84928a;
+  --color-ink-500: #627068;
+  --color-ink-600: #47544d;
+  --color-ink-700: #333e38;
+  --color-ink-800: #1e2722;
+  --color-ink-900: #111814;
+  --color-ink-950: #080d0a;
 
-  /* Accent: marigold, reserved for Buy Now and genuine deals */
-  --color-accent-50: #fff8e8;
-  --color-accent-100: #ffeac5;
-  --color-accent-200: #ffd78f;
-  --color-accent-300: #ffc357;
-  --color-accent-400: #ffb330;
-  --color-accent-500: #faa617;
-  --color-accent-600: #d78c00;
-  --color-accent-700: #9a6000;
-  --color-accent-800: #7d5002;
-  --color-accent-900: #5c3a02;
+  /* Accent: Fresh Emerald/Mint for deals and Buy Now highlights */
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d1fae5;
+  --color-accent-200: #a7f3d0;
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+  --color-accent-700: #047857;
+  --color-accent-800: #065f46;
+  --color-accent-900: #064e3b;
 
   /* Semantic */
   --color-success-50: #ecfdf3;
@@ -84,30 +84,30 @@
   --color-info-800: #065986;
 
   /* Surfaces and lines */
-  --color-canvas: #f6f7f9;
+  --color-canvas: #f8faf9;
   --color-surface: #ffffff;
-  --color-line: #e8ebf0;
-  --color-line-strong: #d0d5dd;
+  --color-line: #e3e9e5;
+  --color-line-strong: #cbd5cf;
 
   /* Chart categorical slots, validated order (see dataviz notes in docs) */
-  --color-chart-1: #2358e0;
-  --color-chart-2: #eb6834;
+  --color-chart-1: #0f6b4e;
+  --color-chart-2: #10b981;
   --color-chart-3: #1baf7a;
   --color-chart-4: #eda100;
   --color-chart-5: #e87ba4;
   --color-chart-6: #008300;
   --color-chart-7: #4a3aa7;
   --color-chart-8: #e34948;
-  --color-chart-grid: #eceef2;
-  --color-chart-axis: #d0d5dd;
+  --color-chart-grid: #eaf0ec;
+  --color-chart-axis: #cbd5cf;
 
   /* Elevation: soft, low-contrast shadows */
-  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.04);
-  --shadow-card: 0 1px 2px 0 rgb(10 13 19 / 0.03);
-  --shadow-raised: 0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.04);
-  --shadow-pop: 0 16px 40px -12px rgb(16 24 40 / 0.18), 0 4px 10px -4px rgb(16 24 40 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.04), 0 1px 2px -1px rgb(15 23 42 / 0.03);
+  --shadow-raised: 0 6px 16px -4px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.04);
+  --shadow-pop: 0 18px 42px -12px rgb(15 23 42 / 0.18), 0 4px 12px -4px rgb(15 23 42 / 0.06);
 
-  --radius-card: 12px;
+  --radius-card: 14px;
 
   --animate-fade-in: fade-in 160ms ease-out;
   --animate-slide-in: slide-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);

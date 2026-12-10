@@ -52,8 +52,8 @@ export default async function DealsPage(props: PageProps<"/deals">) {
     <div className="pb-16 lg:pb-24">
       {/* The live sale */}
       <Section className="pt-4 lg:pt-6">
-        <div className="relative overflow-hidden rounded-2xl bg-brand-950 text-white">
-          <Image src={sale?.bannerImage ?? "/images/banners/hero-festive.jpg"} alt="" fill loading="eager" sizes="100vw" className="object-cover object-right opacity-70" />
+        <div className="relative overflow-hidden rounded-3xl bg-brand-950 text-white shadow-card">
+          <Image src={sale?.bannerImage ?? "/images/banners/hero-ethnic.jpg"} alt="" fill loading="eager" sizes="100vw" className="object-cover object-right opacity-75" />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/10" aria-hidden="true" />
           <div className="relative grid gap-8 px-6 py-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:px-12 lg:py-14">
             <div>

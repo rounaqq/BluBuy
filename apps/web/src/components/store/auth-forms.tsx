@@ -28,7 +28,7 @@ function passwordProblem(v: string) {
 }
 
 const primaryButton =
-  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-[15px] font-semibold text-white hover:bg-brand-700 disabled:bg-brand-400";
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-[15px] font-semibold text-white hover:bg-brand-700 disabled:bg-brand-400";
 
 function Submit({ busy, idle, working }: { busy: boolean; idle: string; working: string }) {
   return (
@@ -187,7 +187,7 @@ function CodeInput({ digits, setDigits, error, onTyped }: { digits: string[]; se
 /* --------------------------------- Login -------------------------------- */
 
 const COPY = {
-  shopper: { title: "Sign in to AltasGoods", body: "Welcome back. Use the email and password for your account." },
+  shopper: { title: "Sign in to BluBuy", body: "Welcome back. Use the email and password for your account." },
   staff: { title: "Sign in to AltasGoods Control", body: "For AltasGoods staff. Use the email and password of your staff account." },
 };
 
@@ -241,7 +241,7 @@ export function LoginForm({ next, audience = "shopper", denied = false, signedIn
       <Submit busy={busy} idle="Sign in" working="Signing in" />
       {audience !== "staff" && (
         <div className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-600">
-          New to AltasGoods?{" "}
+          New to BluBuy?{" "}
           <Link href={next !== "/" ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-semibold text-brand-700 hover:underline">
             Create an account
           </Link>

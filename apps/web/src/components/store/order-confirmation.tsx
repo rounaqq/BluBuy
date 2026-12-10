@@ -63,7 +63,7 @@ export function OrderConfirmation({ fallback, requestedId, firstName, phone }: {
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-4">
-          <section aria-label="Your shipment" className="rounded-2xl border border-line bg-white">
+          <section aria-label="Your shipment" className="rounded-2xl border border-line bg-white shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4">
               <div>
                 <p className="flex items-center gap-2 text-xs font-medium text-ink-500">
@@ -72,7 +72,7 @@ export function OrderConfirmation({ fallback, requestedId, firstName, phone }: {
                 <p className="mt-1 font-display text-xl font-semibold text-ink-900">Arriving {order.delivery.date}</p>
               </div>
               <p className="text-[13px] text-ink-600">
-                Shipped by <span className="font-semibold text-ink-900">AltasGoods</span>
+                Shipped by <span className="font-semibold text-ink-900">BluBuy</span>
               </p>
             </div>
             <ul className="divide-y divide-line">
@@ -103,7 +103,7 @@ export function OrderConfirmation({ fallback, requestedId, firstName, phone }: {
               className="mt-4"
               items={[
                 { title: "Order confirmed", time: "Just now", description: "We have your order and your payment is secured.", tone: "success" },
-                { title: "Packed by AltasGoods", description: "Usually within a day. You can still cancel for free until it ships.", done: false },
+                { title: "Packed by BluBuy", description: "Usually within a day. You can still cancel for free until it ships.", done: false },
                 { title: "Shipped", description: "You get a tracking link by SMS and in Your orders.", done: false },
                 { title: "Out for delivery", description: "For high value items, share the one-time code with the delivery associate.", done: false },
                 { title: "Delivered", description: "On or before the promised date above. Easy returns from the order page if anything is not right.", done: false },
@@ -151,7 +151,7 @@ export function OrderConfirmation({ fallback, requestedId, firstName, phone }: {
               <Undo2 size={13} aria-hidden="true" /> Free cancellation until your order ships
             </li>
             <li className={cn("flex items-center gap-2")}>
-              <ShieldCheck size={13} aria-hidden="true" /> Protected by the AltasGoods Guarantee
+              <ShieldCheck size={13} aria-hidden="true" /> Protected by the BluBuy Guarantee
             </li>
           </ul>
         </aside>

@@ -135,12 +135,12 @@ export const emiOptions = [
 /** The customer's orders, newest first. GET /v1/me/orders */
 
 function lineFor(slug: string, id: string, status: Order["status"], variant?: string): OrderItem {
-  const p = getProduct(slug)!;
+  const p = getProduct(slug) ?? products[0]!;
   const offer = p.offers[0]!;
   return { id, productId: p.id, title: p.title, image: p.image, variant, sellerId: offer.sellerId, quantity: 1, price: offer.price, mrp: offer.mrp, status };
 }
 
-const ofdItems = [lineFor("camera-mirrorless", "x1-0", "out_for_delivery"), lineFor("headphones-studio", "x1-1", "out_for_delivery", "Ocean")];
+const ofdItems = [lineFor("jacket-denim", "x1-0", "out_for_delivery"), lineFor("mens-oxford-shirt", "x1-1", "out_for_delivery", "M, Sage")];
 const ofdSubtotal = ofdItems.reduce((a, it) => a + it.price * it.quantity, 0);
 const ofdTimeline: OrderEvent[] = [
   { status: "placed", label: "Order placed", at: ist("2026-09-29", "08:12") },

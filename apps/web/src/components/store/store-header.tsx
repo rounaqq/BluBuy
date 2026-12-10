@@ -79,7 +79,7 @@ export function StoreHeader({
       {/* Category row with mega menu (desktop) */}
       <div className="hidden border-b border-line bg-white lg:block">
         <div className={STORE_CONTAINER}>
-          <MegaMenu categories={categories} dealLabel="Big Days deals" />
+          <MegaMenu categories={categories} dealLabel="Season Edit" />
         </div>
       </div>
 

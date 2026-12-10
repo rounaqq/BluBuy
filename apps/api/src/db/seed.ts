@@ -44,19 +44,19 @@ async function loadMock() {
 const MOCK_NOW = Date.parse("2026-10-01T10:30:00+05:30");
 const shiftFromMock = (iso: string) => new Date(Date.parse(iso) + Math.max(0, Date.now() - MOCK_NOW));
 
-const WEIGHT_BY_CATEGORY: Record<string, number> = { "cat-home": 2500, "cat-appliances": 4500, "cat-electronics": 1200, "cat-mobiles": 450, "cat-fashion": 600, "cat-sports": 1500 };
+const WEIGHT_BY_CATEGORY: Record<string, number> = { "cat-mens-wear": 550, "cat-womens-wear": 500, "cat-ethnic-wear": 650, "cat-western-wear": 550, "cat-kids-wear": 350, "cat-accessories": 700 };
 
 /** A sample sale for development, so the homepage sale strip and deals page have something live. Not used by tests. */
 export async function seedSampleSale(db: Db) {
   const day = 86_400_000;
   await db.insert(t.sales).values({
-    name: "AltasGoods Big Days",
-    slug: "big-days",
-    headline: "Up to 20% off home, kitchen and electronics",
+    name: "BluBuy Season Edit",
+    slug: "season-edit",
+    headline: "Up to 25% off Men's, Women's, Ethnic & Western Wear",
     description: "Prices are cut for the whole sale and charged exactly as shown at checkout.",
-    discountPercent: 20,
+    discountPercent: 25,
     scope: "CATEGORIES",
-    categoryIds: ["cat-home", "cat-appliances", "cat-electronics"],
+    categoryIds: ["cat-mens-wear", "cat-womens-wear", "cat-ethnic-wear", "cat-western-wear"],
     startsAt: new Date(Date.now() - day),
     endsAt: new Date(Date.now() + 14 * day),
   });

@@ -14,10 +14,10 @@ const columns = [
   {
     title: "About",
     links: [
-      { label: "About AltasGoods", href: "/about" },
+      { label: "About BluBuy", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Press", href: "/press" },
-      { label: "Big Days sale", href: "/deals" },
+      { label: "Season Edit sale", href: "/deals" },
     ],
   },
   {
@@ -26,7 +26,7 @@ const columns = [
       { label: "Help centre", href: "/help" },
       { label: "Track your order", href: "/account/orders" },
       { label: "Payments", href: "/policies/payments" },
-      { label: "AltasGoods Guarantee", href: "/policies/guarantee" },
+      { label: "BluBuy Guarantee", href: "/policies/guarantee" },
       { label: "Contact us", href: "/contact" },
     ],
   },
@@ -43,7 +43,7 @@ const columns = [
   },
 ];
 
-const payments = ["UPI", "Credit cards", "Debit cards", "Net banking", "EMI", "AltasGoods Pay Later", "Gift cards", "Cash on delivery"];
+const payments = ["UPI", "Credit cards", "Debit cards", "Net banking", "EMI", "BluBuy Pay Later", "Gift cards", "Cash on delivery"];
 
 export function StoreFooter({ company, grievance }: FooterProps) {
   return (
@@ -52,11 +52,11 @@ export function StoreFooter({ company, grievance }: FooterProps) {
         <div className="max-w-sm">
           <Logo inverted />
           <p className="mt-4 text-sm leading-relaxed text-brand-200">
-            Honest prices, real delivery dates and easy returns. Every order is sold, packed and shipped by AltasGoods.
+            Honest prices, real delivery dates and easy returns. Every order is sold, packed and shipped by BluBuy.
           </p>
           <div id="app-download" className="mt-6 scroll-mt-24 rounded-xl bg-white/[0.05] p-4 ring-1 ring-white/10">
             <p className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Smartphone size={16} strokeWidth={1.8} aria-hidden="true" /> AltasGoods app
+              <Smartphone size={16} strokeWidth={1.8} aria-hidden="true" /> BluBuy app
               <span className="rounded-full bg-accent-400 px-2 py-px text-[11px] font-semibold text-ink-950">Coming soon</span>
             </p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-brand-200">
@@ -139,7 +139,7 @@ export function StoreFooter({ company, grievance }: FooterProps) {
               </span>
             ))}
           </div>
-          <p className="text-xs text-brand-300">© 2026 {companyLegalName(company) ?? "AltasGoods"}. All rights reserved.</p>
+          <p className="text-xs text-brand-300">© 2026 {companyLegalName(company) ?? "BluBuy"}. All rights reserved.</p>
         </div>
       </div>
     </footer>

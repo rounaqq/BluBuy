@@ -1,20 +1,16 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The AltasGoods mark: a rounded tile holding a geometric shopping bag with an "A" motif. */
+/** The BluBuy mark: 3 horizontal rounded-right bars and 3 vertical pills in the site theme colour. */
 export function LogoMark({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8 shrink-0", className)}>
-      <rect width="32" height="32" rx="9" className={inverted ? "fill-white" : "fill-brand-600"} />
-      <path
-        d="M16 7L9 25M16 7L23 25M11.5 19h9"
-        fill="none"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={inverted ? "stroke-brand-600" : "stroke-white"}
-      />
-      <circle cx="22.5" cy="10" r="1.9" className={inverted ? "fill-accent-500" : "fill-accent-300"} />
+    <svg viewBox="0 0 36 28" aria-hidden="true" className={cn("h-7 w-9 shrink-0", inverted ? "fill-white" : "fill-brand-600", className)}>
+      <path d="M0 1h15a3.5 3.5 0 0 1 0 7H0V1Z" />
+      <path d="M0 10.5h15a3.5 3.5 0 0 1 0 7H0v-7Z" />
+      <path d="M0 20h15a3.5 3.5 0 0 1 0 7H0v-7Z" />
+      <rect x="20.5" y="1" width="4.2" height="26" rx="2.1" />
+      <rect x="26.2" y="1" width="4.2" height="26" rx="2.1" />
+      <rect x="31.8" y="1" width="4.2" height="26" rx="2.1" />
     </svg>
   );
 }
@@ -35,7 +31,7 @@ export function Logo({
 }) {
   const content = (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark inverted={inverted} className={size === "sm" ? "size-7" : size === "lg" ? "size-10" : "size-8"} />
+      <LogoMark inverted={inverted} className={size === "sm" ? "h-6 w-8" : size === "lg" ? "h-9 w-11" : "h-7 w-9"} />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
@@ -44,7 +40,7 @@ export function Logo({
             inverted ? "text-white" : "text-ink-900",
           )}
         >
-          Altas<span className={inverted ? "text-brand-200" : "text-brand-600"}>Goods</span>
+          Blu<span className={inverted ? "text-brand-200" : "text-brand-600"}>Buy</span>
         </span>
         {label && (
           <span className={cn("mt-1 text-[11px] font-medium tracking-wide", inverted ? "text-brand-100" : "text-ink-500")}>
@@ -56,7 +52,7 @@ export function Logo({
   );
   if (href === null) return content;
   return (
-    <Link href={href} aria-label="AltasGoods home" className="rounded-lg">
+    <Link href={href} aria-label="BluBuy home" className="rounded-lg">
       {content}
     </Link>
   );
