@@ -15,7 +15,6 @@ const ui = Inter({
 const heading = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
   display: "swap",
 });
 
